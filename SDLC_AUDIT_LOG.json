@@ -102,5 +102,13 @@
     "upstream_dependency": "specs/greenfield/ORCHESTRATION_MANIFEST.md",
     "upstream_dependency_hash": "053d711fd709794eb9044255110aa2e055fa6f4b72b25363a6cce5f00cf3e992",
     "rationale": "Gate 6 requires metrics and scenario Outputs to match the image that exists. End-to-end latency needs a recorded stage1_epoch_ms, and none was stored."
+  },
+  {
+    "timestamp": "2026-12-12T13:20:00Z",
+    "stage": "COMPLIANCE",
+    "action_taken": "Removed the Redis password and credentialed redis:// URIs from .assets/chatbot-redis-rag.md. The note now names REDIS_PASSWORD with no default. redis-cli uses --askpass. Updated the summary, guidelines, recap, TECH_STACK, and scenario 03 so they no longer say the note still contains the value.",
+    "upstream_dependency": ".assets/chatbot-redis-rag.md",
+    "upstream_dependency_hash": "5e5e3017610fe858ffca6b2adae7b91dfe82919596ba366cdcecbdd0c7127b50",
+    "rationale": "Markdown that is not a secret store must name OPENAI_API_KEY and REDIS_PASSWORD only. The value is not repeated here."
   }
 ]

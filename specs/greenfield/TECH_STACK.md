@@ -44,7 +44,7 @@ Configure `jacoco-maven-plugin` so `mvn clean test` runs `prepare-agent` and a `
 
 ## 3. Configuration (`backend/src/main/resources/application.yml`)
 
-`OPENAI_API_KEY` and `REDIS_PASSWORD` have **no** defaults. Naming the variables is required. Writing either value, or a `redis://` URI that contains the password, into this spec, the audit log, or the metrics file is a violation. The design note currently embeds the password. Specs win: the running YAML must not.
+`OPENAI_API_KEY` and `REDIS_PASSWORD` have **no** defaults. Naming the variables is required. Writing either value, or a `redis://` URI that contains the password, into this spec, the design note, the audit log, or the metrics file is a violation. The running YAML must not either.
 
 `spring-ai-starter-vector-store-redis` builds `RedisVectorStore` from a `JedisConnectionFactory`. The same starter also brings Lettuce, and Boot selects Lettuce when `spring.data.redis.client-type` is unset. The running YAML sets `client-type: jedis` so that factory exists.
 

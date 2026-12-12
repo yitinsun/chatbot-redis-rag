@@ -38,9 +38,9 @@ Lifecycle: `REQUIREMENTS` / `REPLAN` → append `SDLC_AUDIT_LOG.json`. The file 
 
 ## Password in the design note
 
-**Conflict:** the note puts `REDIS_PASSWORD` in `application.yml` as a default and prints a `redis://` URI that contains it.
+**Conflict:** an earlier copy of the note put `REDIS_PASSWORD` in `application.yml` as a default and printed a `redis://` URI that contained it. That value has been removed.
 
-**v1 pick:** `${REDIS_PASSWORD}` with no default. Specs, the audit log, metrics, and scenario Outputs name the variable and do not copy the value or that URI. Host and port may keep the defaults above.
+**v1 pick:** `${REDIS_PASSWORD}` with no default. Specs, the design note, the audit log, metrics, and scenario Outputs name the variable and do not copy the value or a credentialed URI. Host and port may keep the defaults above.
 
 ---
 
