@@ -144,9 +144,8 @@ Follow `README.md` for the variables and the start commands. In short:
    process that is already running does not see a variable you set
    afterwards. Do not print the values.
 2. Do not paste the key or the password into chat, YAML, Java, the audit
-   log, or this file. The running YAML has no default for either one.
-   The design note currently embeds the password. Specs win: do not
-   copy it from there into a new file.
+   log, the design note, or this file. The running YAML has no default
+   for either one.
 3. From `backend/`, or from the repo root, start the service with
    `mvn spring-boot:run`. Both directories have a Spring Boot plugin.
    Wait until the log says `Started ChatbotApplication`. The seed load
