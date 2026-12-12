@@ -46,7 +46,7 @@ SDD in this form tends toward small, named artifacts and hard stops.
 - High-impact moves (a new path or JSON field, a `pom` dependency outside `TECH_STACK.md`, lowering the 80% bar) wait for a human signature.
 - Ambiguity is a written pick: Redis Cloud, TLS off, password with no default, Boot 4.1.1 and Spring AI 2.0.1, HTTP not WebSocket, no chat-memory and no `@Tool`, Jedis, CORS plus a direct `API_BASE`.
 - The agent is governed by files it must re-read (`AGENTS.md`, rules), not by chat memory.
-- The risk that grows with SDD is drift. The design note still embeds `REDIS_PASSWORD` and a credentialed `redis://` URI. The running YAML must not. Specs win.
+- The risk that grows with SDD is drift. The design note names `REDIS_PASSWORD` and must not grow a default or a credentialed `redis://` URI. The running YAML must not either. Specs win.
 
 ### Technology the specs actually bound
 
@@ -82,7 +82,7 @@ The halt document the agent reads first. Lists which spec has which role. Gate 2
 
 #### `chatbot-redis-rag.md`
 
-The long design note: Redis Cloud, the RAG advisor, ingestion, and the React page. Current samples use Boot 4.1.1, `spring-boot-starter-webmvc`, and `spring-ai-vector-store-advisor`. It still shows a password default and a `redis://` URI that contains the password. The run block `cd`s into `backend/` before `mvn spring-boot:run`.
+The long design note: Redis Cloud, the RAG advisor, ingestion, and the React page. Current samples use Boot 4.1.1, `spring-boot-starter-webmvc`, and `spring-ai-vector-store-advisor`. The password sample is `${REDIS_PASSWORD}` with no default. The run block `cd`s into `backend/` before `mvn spring-boot:run`.
 
 **Consideration.** This note is an input. `03-ambiguous.md` and `TECH_STACK.md` win if a sentence here drifts. Do not copy the password into specs, the audit log, metrics, scenario Outputs, or either brochure.
 

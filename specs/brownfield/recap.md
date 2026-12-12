@@ -33,7 +33,7 @@ Also update the index so the tree stays true:
 6. `README.md`, `.cursor/rules/*.mdc`, `.cursor/skills/chatbot-sdlc/SKILL.md`.
 7. `frontend/package.json` for pins the spec does not freeze. `backend/target/site/jacoco/jacoco.csv` only if a new `mvn clean test` was run. Otherwise copy the ratio already recorded in scenario 01.
 
-The design note `.assets/chatbot-redis-rag.md` is an input. Where it disagrees, `specs/scenarios/03-ambiguous.md` wins. The note currently embeds `REDIS_PASSWORD` and a credentialed `redis://` URI. Neither brochure copies that value or that URI.
+The design note `.assets/chatbot-redis-rag.md` is an input. Where it disagrees, `specs/scenarios/03-ambiguous.md` wins. The note names `REDIS_PASSWORD` and does not contain the value or a credentialed `redis://` URI. Brochures must not add either.
 
 ## 3. Facts the brochures must use
 

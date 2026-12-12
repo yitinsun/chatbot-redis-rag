@@ -51,13 +51,13 @@ This project uses the Redis Cloud database below.
 | Host | `stelliform-impartial-belief-26397.db.redis.io` |
 | Port | `11238` |
 | Username | `default` |
-| Password | `FE1rTTf5IYGX0kx1I2ZCt1U0Dxp7n9d5` |
-| Public endpoint | `redis://default:FE1rTTf5IYGX0kx1I2ZCt1U0Dxp7n9d5@stelliform-impartial-belief-26397.db.redis.io:11238` |
+| Password | environment variable `REDIS_PASSWORD` only. Do not write the value in this file. |
+| Public endpoint | `redis://default:<REDIS_PASSWORD>@stelliform-impartial-belief-26397.db.redis.io:11238` |
 
-Command line:
+`--askpass` reads the password from the terminal. It does not put the value in the command line or in shell history.
 
 ```powershell
-redis-cli -u redis://default:FE1rTTf5IYGX0kx1I2ZCt1U0Dxp7n9d5@stelliform-impartial-belief-26397.db.redis.io:11238
+redis-cli -h stelliform-impartial-belief-26397.db.redis.io -p 11238 --user default --askpass
 ```
 ---
 
@@ -156,7 +156,7 @@ spring:
       host: ${REDIS_HOST:stelliform-impartial-belief-26397.db.redis.io}
       port: ${REDIS_PORT:11238}
       username: default
-      password: ${REDIS_PASSWORD:FE1rTTf5IYGX0kx1I2ZCt1U0Dxp7n9d5}
+      password: ${REDIS_PASSWORD}
 
   ai:
     openai:
@@ -766,10 +766,8 @@ Open two PowerShell terminals in `C:\dev\ws\github\agenticAI\chatbot-redis-rag\1
 ```powershell
 cd C:\dev\ws\github\agenticAI\chatbot-redis-rag\1\chatbot-redis-rag\backend
 
-$env:OPENAI_API_KEY="sk-your-openai-key"
-$env:REDIS_HOST="stelliform-impartial-belief-26397.db.redis.io"
-$env:REDIS_PORT="11238"
-$env:REDIS_PASSWORD="FE1rTTf5IYGX0kx1I2ZCt1U0Dxp7n9d5"
+# Set OPENAI_API_KEY and REDIS_PASSWORD in this shell first. See README.md.
+# Do not paste either value into this file.
 
 mvn spring-boot:run
 
