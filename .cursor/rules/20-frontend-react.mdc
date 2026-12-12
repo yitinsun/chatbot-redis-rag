@@ -1,0 +1,21 @@
+---
+description: React client — HTTP JSON, Node 24, and the chat page
+globs: frontend/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Frontend implementation contract
+
+Read `specs/frontend/PRD.md`, `DESIGN.md`, `TECH_STACK.md`, and `TESTING_PLAN.md` before changing matching files. Paths and JSON fields come from `specs/contracts/http.md`. Words come from `specs/domain/glossary.md`. The file map is `.assets/SDD-Structure.txt`.
+
+## Wire
+
+The page calls `http://localhost:8080/api` with `fetch`. It posts `{ "message" }` to `/chat` and `{ "title", "content" }` to `/documents/ingest`. It reads `reply` and, after ingest, `chunks` and `source`. It does not add routes, WebSocket, STOMP, SSE, or a Vite proxy.
+
+## Stack
+
+Node.js 24, React 19, TypeScript 5, Vite, Tailwind CSS 4 via `@tailwindcss/vite`, `lucide-react`. Dependencies are the allow-list in `specs/frontend/TECH_STACK.md`. The page is `frontend/src/App.tsx`. No component kit and no chat-memory client.
+
+## UI
+
+Follow `specs/frontend/DESIGN.md`. One glass panel on the scenic background. The header opens the knowledge drawer. A failed ingest is not shown as success. There is no coverage percentage for this client.
