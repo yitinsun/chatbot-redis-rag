@@ -1,0 +1,41 @@
+AGENTS.md
+SDLC_AUDIT_LOG.json
+SDLC_METRICS.json
+GATE2_APPROVAL.txt                 # human writes this at Gate 2; do not invent the signature
+├── .assets/
+│   ├── chatbot-redis-rag.md       # design input: RAG, Redis Cloud, React page
+│   ├── SDD-Summary-Report.md      # how SDD ran here; does not generate code
+│   ├── Chatbot-Guidelines.md      # page brochure; does not add paths
+│   └── SDD-Structure.txt          # this map; specs win when the design note disagrees
+├── .cursor/
+│   ├── rules/
+│   │   ├── 00-lifecycle.mdc       # alwaysApply: Gate 2, stage order, 3-retry stop
+│   │   ├── 10-backend-java.mdc    # globs: backend/**
+│   │   └── 20-frontend-react.mdc  # globs: frontend/**/*.{ts,tsx}
+│   └── skills/
+│       └── chatbot-sdlc/SKILL.md  # opt-in; does not generate frontend
+├── specs/
+│   ├── greenfield/                # these files generate the backend
+│   │   ├── PRD.md                 # POST /api/chat, POST /api/documents/ingest
+│   │   ├── SYSTEM_DESIGN.md       # RagConfig, IngestionService, ChatController
+│   │   ├── TECH_STACK.md          # Java 21, Boot 4.1.1, Spring AI 2.0.1, Redis Cloud
+│   │   ├── TESTING_PLAN.md        # IngestionServiceTest, ChatControllerTest
+│   │   ├── INSTRUCTIONS.md
+│   │   └── ORCHESTRATION_MANIFEST.md
+│   ├── domain/
+│   │   └── glossary.md            # same words as PRD.md and http.md
+│   ├── contracts/
+│   │   └── http.md                # same paths and JSON fields as PRD.md
+│   ├── brownfield/                # documentation playbook only; no Java
+│   │   └── recap.md               # how to write the two .assets brochures
+│   ├── frontend/                  # React client; uses the HTTP contract
+│   │   ├── PRD.md                 # ask, feed Redis, show the reply
+│   │   ├── DESIGN.md              # glass page, knowledge drawer, transcript
+│   │   ├── TECH_STACK.md          # Node 24, React 19, Vite, Tailwind 4
+│   │   └── TESTING_PLAN.md        # manual checks; no coverage percentage
+│   └── scenarios/                 # evaluation indexes only
+│       ├── 01-greenfield.md
+│       ├── 02-brownfield.md       # names recap.md; no product playbook
+│       └── 03-ambiguous.md        # options, v1 pick, halt — no tasks
+├── backend/                       # app source after Gate 2
+└── frontend/                      # app source after backend Gate 4

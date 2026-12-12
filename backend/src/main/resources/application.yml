@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: chatbot-redis-rag
+  data:
+    redis:
+      host: ${REDIS_HOST:stelliform-impartial-belief-26397.db.redis.io}
+      port: ${REDIS_PORT:11238}
+      username: ${REDIS_USERNAME:default}
+      password: ${REDIS_PASSWORD}
+      client-type: jedis
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.3
+      embedding:
+        options:
+          model: text-embedding-3-small
+    vectorstore:
+      redis:
+        initialize-schema: true
+        index-name: chatbot-rag-idx
+        prefix: "doc:"

@@ -1,0 +1,4 @@
+Project Overview: AgenticAI Enterprise Assistant
+Architecture: Built with Spring Boot 4.1, Spring AI 2.0.1, Redis Stack Vector Database, and React 19.
+Support Policy: Enterprise SLA guarantees 99.95% uptime with 15-minute response times for Severity-1 incidents.
+Deployment Model: Uses cloud-native Redis Vector Search without requiring local Docker containers on Windows workstations.

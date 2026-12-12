@@ -1,0 +1,25 @@
+---
+description: v1 RAG backend stack, HTTP contract, and test bar
+globs: backend/**
+alwaysApply: false
+---
+
+# Backend implementation contract
+
+Read `specs/greenfield/PRD.md`, `SYSTEM_DESIGN.md`, `TECH_STACK.md`, and `TESTING_PLAN.md` before changing matching files. The wire contract is `specs/contracts/http.md`. Decisions already closed are in `specs/scenarios/03-ambiguous.md`. The file map is `.assets/SDD-Structure.txt`.
+
+## Stack
+
+Java 21, Spring Boot 4.1.1 parent, Spring AI 2.0.1, Maven 3.9+, `spring-boot-starter-webmvc`, `spring-ai-starter-model-openai`, `spring-ai-starter-vector-store-redis`, `spring-ai-vector-store-advisor`, `starter-test`, JaCoCo line coverage ≥ 0.80. Module root is `backend/`. Package `com.agenticai.chatbot`. Group `com.agenticai`. Artifact `chatbot-backend`. Do not add WebFlux, STOMP, JPA, Security, actuator, springdoc, or a Redis chat-memory starter.
+
+`RagConfig` builds `ChatClient` with `QuestionAnswerAdvisor` (`topK` 4, similarity threshold 0.55). Do not add `MessageWindowChatMemory` or a `@Tool` method.
+
+`OPENAI_API_KEY` and `REDIS_PASSWORD` have no defaults, as in `TECH_STACK.md`. Do not paste either value into source or YAML.
+
+## HTTP
+
+`ChatController` exposes `POST /api/chat` and `POST /api/documents/ingest` on port 8080. CORS allows `http://localhost:5173` on `/api/**`. Redis vector index name is `chatbot-rag-idx`. Key prefix is `doc:`. `initialize-schema` is true. The public Redis host and port are the defaults in `TECH_STACK.md`. TLS is off.
+
+## Tests
+
+Mandatory classes and cases in `TESTING_PLAN.md`. `ChatClient` and `VectorStore` are test doubles. Gate 4 command: `mvn clean test` from `backend/`. The suite must not call OpenAI or Redis Cloud.
