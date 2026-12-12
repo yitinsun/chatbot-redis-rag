@@ -1,0 +1,14 @@
+services:
+  chatbot:
+    image: chatbot-redis-rag:1.0.0
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      REDIS_HOST: ${REDIS_HOST:-stelliform-impartial-belief-26397.db.redis.io}
+      REDIS_PORT: ${REDIS_PORT:-11238}
+      REDIS_USERNAME: ${REDIS_USERNAME:-default}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
