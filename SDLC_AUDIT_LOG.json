@@ -110,5 +110,13 @@
     "upstream_dependency": ".assets/chatbot-redis-rag.md",
     "upstream_dependency_hash": "5e5e3017610fe858ffca6b2adae7b91dfe82919596ba366cdcecbdd0c7127b50",
     "rationale": "Markdown that is not a secret store must name OPENAI_API_KEY and REDIS_PASSWORD only. The value is not repeated here."
+  },
+  {
+    "timestamp": "2026-12-12T17:20:00Z",
+    "stage": "COMPLIANCE",
+    "action_taken": "Removed unused Vite template files from frontend: src/App.css, src/assets/vite.svg, src/assets/react.svg, src/assets/hero.png, and public/icons.svg. Replaced public/favicon.svg so the tab icon is no longer the Vite mark. Backend Java was already limited to the classes in SYSTEM_DESIGN.md and was not edited. npm run build succeeded.",
+    "upstream_dependency": "specs/frontend/TECH_STACK.md",
+    "upstream_dependency_hash": "0c72941adb96c179e5c42af2ea34f637c35da88fc461a7fa191604af6578e673",
+    "rationale": "The frontend source table names App.tsx, main.tsx, index.css, vite.config.ts, and index.html. The deleted files were not imported. No dependency, route, or Java change."
   }
 ]
